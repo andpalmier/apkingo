@@ -10,7 +10,7 @@ COPY ./ /app/
 # Build static binary with stripped debug info
 RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o apkingo ./cmd/apkingo/
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Install CA certificates for HTTPS requests (VT/Koodous)
 RUN apk --no-cache add ca-certificates \
